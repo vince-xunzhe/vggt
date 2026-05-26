@@ -1,0 +1,42 @@
+{
+  "issue": "VAT-15",
+  "title": "[intelligent-photographer] Remote GPU deploy and real VGGT inference",
+  "original_request": "Deploy VGGT on GPU dev machine and provide local script for one real inference run.",
+  "user_impact": "No deployment/inference change was applied because project onboarding contract checks failed in the provided workspace.",
+  "implementation_summary": [
+    "Verified repository and git state.",
+    "Checked onboarding gate requirements (AGENTS.md, .agents/skills, expected remote).",
+    "Moved Linear issue state from Rework to In Progress.",
+    "Posted blocker comment in Linear with exact findings and next action needed."
+  ],
+  "validation": {
+    "status": "blocked",
+    "commands_run": [
+      "pwd && ls -la",
+      "git rev-parse --is-inside-work-tree && git remote -v && git branch --show-current && git status --short --branch",
+      "rg --files -g 'AGENTS.md'",
+      "test -d .agents/skills && echo '.agents/skills exists' || echo '.agents/skills missing'",
+      "rg --files | head -n 80",
+      "rg -n 'run_vggt_demo|scripts/run_vggt_demo.sh|Evaluation|eval|inference' README.md docs -S"
+    ],
+    "result": "Onboarding gate failed: AGENTS.md missing, .agents/skills missing, and origin remote does not match expected repository from issue metadata."
+  },
+  "acceptance_checklist": {
+    "remote_service_reachable_local_call_succeeds": false,
+    "deployment_and_validation_logs_provided": false,
+    "reason": "Execution halted per onboarding policy before broad implementation."
+  },
+  "risks": [
+    "Running deployment work in an un-onboarded or wrong repository can create unreviewable changes and break project routing guarantees.",
+    "Issue instructions currently conflict on target repository and writable workspace path."
+  ],
+  "review_recommendation": "Blocked until project contract is fixed (onboarding files + correct repository/workspace alignment).",
+  "visual_evidence": {
+    "applicable": false,
+    "reason": "No UI or model-output run occurred due onboarding block."
+  },
+  "linear": {
+    "state_change": "Rework -> In Progress",
+    "comment_url": "https://linear.app/vince-studio/issue/VAT-15/intelligent-photographer-remote-gpu-deploy-and-real-vggt-inference#comment-d6719a41"
+  }
+}
