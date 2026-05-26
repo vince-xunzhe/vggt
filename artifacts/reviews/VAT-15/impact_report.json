@@ -1,0 +1,45 @@
+{
+  "issue": "VAT-15",
+  "title": "[intelligent-photographer] Remote GPU deploy and real VGGT inference",
+  "original_request": "Deploy VGGT on GPU dev machine and provide local script for one real inference run.",
+  "user_impact": "Prepared reproducible remote deploy and local demo scripts, but real remote inference remains blocked by network-level SSH reachability failure to the GPU host.",
+  "implementation_summary": [
+    "Added `scripts/vggt_inference_service.py`: FastAPI-based VGGT inference service with `/healthz` and `/infer`.",
+    "Added `scripts/deploy_remote_vggt_service.sh`: SSH/rsync deployment + dependency install + service restart + health check.",
+    "Added `scripts/run_vggt_demo.sh`: local caller that posts two real images and validates required response fields.",
+    "Retained onboarding/contract findings and documented unresolved repo/workspace mismatch."
+  ],
+  "validation": {
+    "status": "blocked",
+    "commands_run": [
+      "bash -n scripts/deploy_remote_vggt_service.sh",
+      "bash -n scripts/run_vggt_demo.sh",
+      "python3 -m py_compile scripts/vggt_inference_service.py",
+      "bash scripts/deploy_remote_vggt_service.sh",
+      "bash scripts/run_vggt_demo.sh"
+    ],
+    "result": "Script syntax checks passed; real run blocked by environment connectivity: `ssh: connect to host 192.168.1.10 port 22: Network is unreachable` and downstream demo call failed with `curl: (7) Failed to connect to 192.168.1.10 port 8000`."
+  },
+  "acceptance_checklist": {
+    "remote_service_reachable_local_call_succeeds": false,
+    "deployment_and_validation_logs_provided": true,
+    "reason": "Deployment and caller scripts are implemented and validated syntactically, but remote machine/network access is unavailable from this runner."
+  },
+  "risks": [
+    "GPU host `192.168.1.10` is unreachable from current environment, so no real remote inference evidence can be produced yet.",
+    "Issue metadata and workspace repository contract remain inconsistent (expected automated-studio vs current vggt workspace).",
+    "Push/PR to current `origin` remains permission-blocked (403 on facebookresearch/vggt)."
+  ],
+  "review_recommendation": "Keep issue active until GPU host networking and repo/workspace alignment are fixed, then re-run deploy and demo scripts for real inference proof.",
+  "visual_evidence": {
+    "applicable": true,
+    "reason": "Terminal command outputs and reproducible scripts are provided as backend evidence; no UI screenshots are applicable."
+  },
+  "linear": {
+    "state_change": "Rework -> In Progress",
+    "comment_urls": [
+      "https://linear.app/vince-studio/issue/VAT-15/intelligent-photographer-remote-gpu-deploy-and-real-vggt-inference#comment-d6719a41",
+      "https://linear.app/vince-studio/issue/VAT-15/intelligent-photographer-remote-gpu-deploy-and-real-vggt-inference#comment-17edaf26"
+    ]
+  }
+}
